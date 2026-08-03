@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>School Club activity Website</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- STEP 1 - Bootstrap CSS link -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: Arial, sans-serif;
+            padding: 30px 15px;
+            min-height: 100vh;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            margin-bottom: 10px;
+            font-size: 48px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #f0f0f0;
+            margin-bottom: 30px;
+            font-size: 18px;
+        }
+
+        .club-card {
+            text-align: center;
+            border: 2px solid #FF5A43;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #fff8e1, #ffe0b2);
+            transition: all 0.4s ease;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .club-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 90, 67, 0.1) 0%, transparent 70%);
+            transition: all 0.6s;
+        }
+
+        .club-card:hover {
+            transform: translateY(-15px) scale(1.05);
+            box-shadow: 0 12px 24px rgba(255, 90, 67, 0.4);
+            border-color: #FF2E00;
+        }
+
+        .club-card h3 {
+            color: #FF5A43;
+            margin-bottom: 10px;
+            font-size: 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .club-icon {
+            font-size: 50px;
+            margin-bottom: 10px;
+            animation: bounce 2s infinite;
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .club-card p {
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-join {
+            background-color: #FF5A43;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: all 0.3s;
+            font-weight: bold;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 4px 8px rgba(255, 90, 67, 0.3);
+        }
+
+        .btn-join:hover {
+            background-color: #e63e2a;
+            transform: scale(1.1);
+            box-shadow: 0 6px 12px rgba(255, 90, 67, 0.5);
+            color: white;
+        }
+
+        .member-count {
+            display: inline-block;
+            background-color: #FF5A43;
+            color: white;
+            border-radius: 20px;
+            padding: 5px 12px;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        .schedule-section {
+            background-color: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 30px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .schedule-section h2 {
+            color: #FF5A43;
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+
+        .schedule-item {
+            padding: 15px;
+            border-left: 4px solid #FF5A43;
+            background-color: #f5f5f5;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+
+        .schedule-item:hover {
+            background-color: #ffe0b2;
+            transform: translateX(5px);
+        }
+
+        .contact-section {
+            background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+            border-left: 5px solid #FF5A43;
+            padding: 25px;
+            margin-top: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .contact-section h2 {
+            color: #FF5A43;
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .gallery-section {
+            background-color: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 30px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .gallery-section h2 {
+            color: #FF5A43;
+            font-size: 28px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .gallery-item {
+            background-color: #f0f0f0;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .gallery-item:hover {
+            background-color: #ffe0b2;
+            transform: scale(1.02);
+        }
+
+        .gallery-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .achievements {
+            background-color: #fff3e0;
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 30px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .achievements h2 {
+            color: #FF5A43;
+            font-size: 28px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: #FFD700;
+            color: #333;
+            padding: 10px 15px;
+            margin: 8px;
+            border-radius: 20px;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .testimonial {
+            background-color: white;
+            border-left: 4px solid #FF5A43;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .testimonial-author {
+            color: #FF5A43;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .navbar-custom {
+            background-color: rgba(0, 0, 0, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+
+        .navbar-custom a {
+            color: white;
+            margin-right: 20px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: color 0.3s;
+            font-weight: bold;
+        }
+
+        .navbar-custom a:hover {
+            color: #FFD700;
+        }
+
+        .form-section {
+            background-color: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 30px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .form-section h2 {
+            color: #FF5A43;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .form-section input,
+        .form-section textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-family: Arial, sans-serif;
+            transition: border-color 0.3s;
+        }
+
+        .form-section input:focus,
+        .form-section textarea:focus {
+            outline: none;
+            border-color: #FF5A43;
+            box-shadow: 0 0 8px rgba(255, 90, 67, 0.3);
+        }
+
+        .submit-btn {
+            background-color: #FF5A43;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s;
+            width: 100%;
+        }
+
+        .submit-btn:hover {
+            background-color: #e63e2a;
+            transform: scale(1.02);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <div class="container">
+        <div class="navbar-custom">
+            <a onclick="scrollToSection('clubs')">🏠 Home</a>
+            <a onclick="scrollToSection('schedule')">📅 Schedule</a>
+            <a onclick="scrollToSection('gallery')">🖼️ Gallery</a>
+            <a onclick="scrollToSection('achievements')">🏆 Achievements</a>
+            <a onclick="scrollToSection('contact')">📧 Contact</a>
+            <a onclick="scrollToSection('form')">✏️ Sign Up</a>
+        </div>
+    </div>
+
+    <h1>🎓 My School Clubs</h1>
+    <p class="subtitle">Explore the amazing clubs I'm part of!</p>
+
+    <!-- STEP 2 - container keeps the layout neat and centred -->
+    <div class="container">
+
+        <!-- CLUBS SECTION -->
+        <div id="clubs" class="row">
+
+            <!-- STEP 4 - col-12: full width on phones
+                   col-md-6: half width on tablets
+                   col-lg-4: one-third on desktops -->
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="club-card">
+                    <div class="club-icon">💻</div>
+                    <h3>Coding Club</h3>
+                    <p>I learn how to create websites, games, and simple apps.</p>
+                    <div class="member-count">45 Members</div>
+                    <button class="btn-join" onclick="showAlert('Coding Club')">Join Club</button>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="club-card">
+                    <div class="club-icon">🔬</div>
+                    <h3>Science Club</h3>
+                    <p>I enjoy doing experiments and discovering how things work.</p>
+                    <div class="member-count">38 Members</div>
+                    <button class="btn-join" onclick="showAlert('Science Club')">Join Club</button>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-12 col-lg-4">
+                <div class="club-card">
+                    <div class="club-icon">🎨</div>
+                    <h3>Art Club</h3>
+                    <p>I love drawing, painting, and creating colourful designs.</p>
+                    <div class="member-count">32 Members</div>
+                    <button class="btn-join" onclick="showAlert('Art Club')">Join Club</button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- SCHEDULE SECTION -->
+        <div id="schedule" class="schedule-section">
+            <h2>📅 Club Meeting Schedule</h2>
+            <div class="schedule-item">
+                <strong>💻 Coding Club:</strong> Monday & Wednesday, 4:00 PM - Room 205
+            </div>
+            <div class="schedule-item">
+                <strong>🔬 Science Club:</strong> Tuesday & Friday, 3:30 PM - Lab Room
+            </div>
+            <div class="schedule-item">
+                <strong>🎨 Art Club:</strong> Thursday & Saturday, 5:00 PM - Art Studio
+            </div>
+        </div>
+
+        <!-- GALLERY SECTION -->
+        <div id="gallery" class="gallery-section">
+            <h2>🖼️ Club Highlights</h2>
+            <div class="row">
+                <div class="col-md-6 col-lg-3">
+                    <div class="gallery-item">
+                        <div class="gallery-icon">🚀</div>
+                        <h4>Web Development</h4>
+                        <p>Building amazing websites</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="gallery-item">
+                        <div class="gallery-icon">🤖</div>
+                        <h4>Game Design</h4>
+                        <p>Creating interactive games</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="gallery-item">
+                        <div class="gallery-icon">⚗️</div>
+                        <h4>Experiments</h4>
+                        <p>Hands-on learning</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="gallery-item">
+                        <div class="gallery-icon">🎭</div>
+                        <h4>Art Exhibitions</h4>
+                        <p>Showcase our creativity</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ACHIEVEMENTS SECTION -->
+        <div id="achievements" class="achievements">
+            <h2>🏆 Club Achievements</h2>
+            <div style="text-align: center;">
+                <span class="badge">🥇 Best Website 2026</span>
+                <span class="badge">🥈 Science Fair 2026</span>
+                <span class="badge">🥉 Art Showcase Winner</span>
+                <span class="badge">⭐ Most Active Club</span>
+                <span class="badge">💪 Team Spirit Award</span>
+            </div>
+
+            <h3 style="color: #FF5A43; margin-top: 30px; text-align: center;">Student Testimonials</h3>
+            <div class="testimonial">
+                <p>"Joining the coding club changed my life! I learned so much and made amazing friends."</p>
+                <div class="testimonial-author">- Sarah, 8th Grade</div>
+            </div>
+            <div class="testimonial">
+                <p>"The science experiments are so cool! I never knew learning could be this fun."</p>
+                <div class="testimonial-author">- Mike, 7th Grade</div>
+            </div>
+            <div class="testimonial">
+                <p>"Art club is my favorite place to be. The teachers are supportive and inspiring!"</p>
+                <div class="testimonial-author">- Emma, 8th Grade</div>
+            </div>
+        </div>
+
+        <!-- CONTACT SECTION -->
+        <div id="contact" class="contact-section">
+            <h2>📧 Contact Information</h2>
+            <p><strong>Club Coordinator:</strong> s.ashwin</p>
+            <p><strong>Email:</strong> priyamanashiva@gmail.com</p>
+            <p><strong>Phone:</strong> 9487010755</p>
+            <p><strong>Office Hours:</strong> Monday - Friday, 10:00 AM - 4:00 PM</p>
+            <p><strong>Questions?</strong> Ask us during club meetings or email the coordinator!</p>
+        </div>
+
+        <!-- SIGNUP FORM -->
+        <div id="form" class="form-section">
+            <h2>✏️ Join Our Club</h2>
+            <form onsubmit="handleSubmit(event)">
+                <input type="text" placeholder="Your Name" pattern="[A-Za-z\s]+" title="Please enter letters only"
+                    required>
+                <input type="email" placeholder="Your Email" required>
+                <select
+                    style="width: 100%; padding: 12px; margin-bottom: 15px; border: 2px solid #ddd; border-radius: 8px; font-family: Arial;">
+                    <option value="">Select a Club</option>
+                    <option value="coding">Coding Club</option>
+                    <option value="science">Science Club</option>
+                    <option value="art">Art Club</option>
+                </select>
+                <textarea placeholder="Tell us about yourself..." rows="4" required></textarea>
+                <button type="submit" class="submit-btn">Sign Me Up! 🚀</button>
+            </form>
+        </div>
+
+        <!-- FOOTER -->
+        <div style="text-align: center; color: white; margin-top: 50px; margin-bottom: 30px;">
+            <p>&copy; 2026 School Clubs. All rights reserved. | Made with ❤️ by Priya</p>
+        </div>
+
+    </div>
+
+    <!-- STEP 5 - Bootstrap JS script -->
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+
+    <script>
+        function showAlert(clubName) {
+            alert(`Thanks for your interest in ${clubName}! You've been added to the membership list.`);
+        }
+
+        function scrollToSection(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function handleSubmit(event) {
+            event.preventDefault();
+            alert('🎉 You have successfully signed up! Welcome to our club!');
+            event.target.reset();
+        }
+    </script>
+
+</body>
+
+</html>

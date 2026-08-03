@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>vandalur zoo rescue tracker </title>
+    <style>
+        :root {
+            --bg1: #fdf2f8;
+            --bg2: #eef2ff;
+            --card: #ffffff;
+            --text: #111827;
+            --muted: #4b5563;
+            --accent: #7c3aed;
+            --accent-2: #ec4899;
+            --border: #d1d5db;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--bg1), var(--bg2));
+            color: var(--text);
+            padding: 30px 25px 60px;
+            padding-top: 90px;
+            min-height: 1200px;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        h1,
+        h2 {
+            color: var(--accent);
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 12px;
+            text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.05);
+        }
+
+        h2 {
+            font-size: 1.4rem;
+            margin-top: 30px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: var(--muted);
+            margin: 8px 0 14px;
+        }
+
+        .alert {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(90deg, var(--accent), var(--accent-2));
+            color: white;
+            border-bottom: 3px solid #4c1d95;
+            padding: 16px;
+            text-align: center;
+            font-weight: bold;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+        }
+
+        .animal,
+        .case {
+            background: var(--card);
+            color: var(--text);
+            border: 2px solid var(--border);
+            padding: 12px 14px;
+            margin: 10px 0;
+            width: min(220px, 100%);
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+        }
+
+        .animal {
+            background: linear-gradient(145deg, #fef7ff, #f5f3ff);
+        }
+
+        .moved {
+            position: relative;
+            left: 35px;
+            background: linear-gradient(145deg, #ecfeff, #dbeafe);
+            color: #0f172a;
+            border: 2px solid #38bdf8;
+            box-shadow: 0 8px 20px rgba(56, 189, 248, 0.18);
+        }
+
+        .card {
+            position: relative;
+            background: linear-gradient(135deg, #ffffff, #f9fafb);
+            color: #111827;
+            border: 2px solid #c084fc;
+            border-radius: 16px;
+            padding: 25px;
+            width: 250px;
+            text-align: center;
+            box-shadow: 0 10px 24px rgba(124, 58, 237, 0.18);
+        }
+
+        .tag {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+            border: 1px solid #b91c1c;
+            padding: 6px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(220, 38, 38, 0.22);
+        }
+
+        .zone {
+            position: sticky;
+            top: 50px;
+            background: linear-gradient(90deg, #2563eb, #3b82f6);
+            color: white;
+            border: 2px solid #1d4ed8;
+            padding: 12px 14px;
+            margin-top: 25px;
+            font-weight: bold;
+            border-radius: 12px;
+            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.22);
+        }
+
+        .case {
+            background: linear-gradient(145deg, #fff7ed, #fffbeb);
+            color: #7c2d12;
+            border: 2px solid #fb923c;
+        }
+
+        code {
+            background: #fdf2f8;
+            color: #be185d;
+            padding: 2px 6px;
+            border-radius: 6px;
+            border: 1px solid #f9a8d4;
+            font-family: Consolas, monospace;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="alert">Zoo Rescue Alert - Emergency team active | Fixed</div>
+
+    <h1> vandalur Zoo Rescue Tracker</h1>
+    <p style="text-align:center;">Learn CSS positioning by placing animal cards, rescue tags, and sticky zone labels.
+    </p>
+
+    <h2>Static Positioning</h2>
+    <p>Static is the default position. Animal entries appear one below another.</p>
+    <div class="animal">Lion - Resting zone</div>
+    <div class="animal">Elephant - Water zone</div>
+    <div class="animal">Penguin - Ice zone</div>
+
+    <h2>Relative Positioning</h2>
+    <p>The rescued animal entry moves slightly using <code>left: 35px</code>.</p>
+    <div class="animal">Giraffe - Checkup pending</div>
+    <div class="animal moved">Rescued Koala - Safe</div>
+    <div class="animal">Zebra - Feeding zone</div>
+    <div class="animal">Crocodile - Observation</div>
+    <div class="animal">Parrot - Flight cage</div>
+
+    <h2>Absolute Positioning</h2>
+    <p>The rescue tag is placed on the animal card using absolute positioning.</p>
+    <div class="card">
+        Panda<br>
+        Medical check complete
+        <div class="tag">SAFE</div>
+    </div>
+
+    <h2>Fixed Positioning</h2>
+    <p>The green rescue alert at the top stays fixed even when you scroll.</p>
+
+    <h2>Sticky Positioning</h2>
+    <p>The rescue zone label sticks near the top while scrolling.</p>
+
+    <div class="zone">Rescue Zone Cases - Sticky</div>
+
+    <div class="case">Tiger - Observation</div>
+    <div class="case">Deer - Released</div>
+    <div class="case">Owl - Night care</div>
+    <div class="case">Turtle - Shell treatment</div>
+    <div class="case">Rabbit - Healthy</div>
+    <div class="case">Flamingo - Wing check</div>
+    <div class="case">Monkey - Play area</div>
+    <div class="case">Horse - Recovery stable</div>
+
+    <h2>top, right, bottom, left</h2>
+    <p>
+        Use <code>top</code>, <code>right</code>, <code>bottom</code>, and <code>left</code>
+        to control where positioned elements appear.
+    </p>
+
+</body>
+
+</html>

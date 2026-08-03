@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Demon Slayer: Moonlit Shadow Fight</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+    <div class="aurora"></div>
+    <div class="stars"></div>
+
+    <header class="hero">
+        <div class="hero-text">
+            <p class="eyebrow">Anime-inspired adventure</p>
+            <h1>Demon Slayer: Moonlit Shadow Fight</h1>
+            <p>
+                Enter a glowing battlefield where breathing techniques, moonlight, and
+                sharp instincts decide who survives the night.
+            </p>
+            <div class="hero-actions">
+                <a href="#battle" class="btn primary">Enter the Arena</a>
+                <a href="#about" class="btn secondary">Meet the Styles</a>
+            </div>
+
+            <div class="stats-row">
+                <div class="stat-box">
+                    <strong>12</strong>
+                    <span>wind strikes</span>
+                </div>
+                <div class="stat-box">
+                    <strong>4</strong>
+                    <span>breathing forms</span>
+                </div>
+                <div class="stat-box">
+                    <strong>1</strong>
+                    <span>moonlit victory</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-card">
+            <div class="card-glow"></div>
+            <img src="planet.jpg" alt="Moonlit planet" class="hero-image" />
+            <h2>Current Quest</h2>
+            <ul>
+                <li>Water Breathing</li>
+                <li>Thunder Burst</li>
+                <li>Shadow Guard</li>
+            </ul>
+        </div>
+    </header>
+
+    <main>
+        <section id="about" class="panel">
+            <div class="section-heading">
+                <p class="eyebrow">Legendary Styles</p>
+                <h2>Train like a slayer</h2>
+            </div>
+
+            <div class="cards">
+                <article class="card">
+                    <h3>Water Breathing</h3>
+                    <p>Swift and calm, perfect for precise slashes and delicate timing.</p>
+                </article>
+                <article class="card">
+                    <h3>Thunder Strike</h3>
+                    <p>Unleash a burst of speed and pressure the enemy before they recover.</p>
+                </article>
+                <article class="card">
+                    <h3>Shadow Guard</h3>
+                    <p>Brace for impact, absorb the blow, and turn defense into your edge.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="battle" class="panel battle-panel">
+            <div class="section-heading">
+                <p class="eyebrow">Mini Game</p>
+                <h2>Shadow Fight Arena</h2>
+                <p>Choose a move and survive the spirit that rises from the mist.</p>
+            </div>
+
+            <div class="battle-stage">
+                <div class="fighter-card player">
+                    <div class="character-portrait player-portrait"></div>
+                    <h3>Tanjiro</h3>
+                    <div class="health-bar">
+                        <span id="playerHealthBar"></span>
+                    </div>
+                    <div class="energy-bar">
+                        <span id="playerEnergyBar"></span>
+                    </div>
+                    <p id="playerStatus">Ready for battle</p>
+                </div>
+
+                <div class="battle-center" id="battleCenter">
+                    <p id="battleMessage">A shadow spirit appears from the mist...</p>
+                    <p class="combo-badge" id="comboBadge"></p>
+
+                    <div class="moves">
+                        <button class="btn attack" data-move="attack">Slash</button>
+                        <button class="btn defend" data-move="defend">Guard</button>
+                        <button class="btn heal" data-move="heal">Breath Heal</button>
+                        <button class="btn special" data-move="special" id="specialBtn" disabled>Shadow Burst</button>
+                    </div>
+
+                    <button class="btn secondary restart" id="restartBtn">Restart Quest</button>
+                </div>
+
+                <div class="fighter-card enemy">
+                    <div class="character-portrait enemy-portrait"></div>
+                    <h3>Shadow Spirit</h3>
+                    <div class="health-bar">
+                        <span id="enemyHealthBar"></span>
+                    </div>
+                    <div class="energy-bar">
+                        <span id="enemyEnergyBar"></span>
+                    </div>
+                    <p id="enemyStatus">Watching the moon</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,44 +1,366 @@
 <!DOCTYPE html>
-
-<html lang="yes">
+<html lang="en">
 
 <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Dragon Warrior and the Four Constellations</title>
+    <style>
+        :root {
+            --bg: #060814;
+            --panel: rgba(9, 16, 34, 0.86);
+            --text: #f7f4ff;
+            --muted: #b8c0e2;
+            --accent: #ffcf5c;
+            --accent-2: #74e8ff;
+            --danger: #ff5f7d;
+            --good: #63f2c0;
+            --border: rgba(255, 255, 255, 0.15);
+        }
 
-    <meta charset="UTF-8">
+        * {
+            box-sizing: border-box;
+        }
 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text);
+            background: radial-gradient(circle at top, #1d2552 0%, transparent 35%), linear-gradient(135deg, #060814, #140b28 60%, #06141f);
+            min-height: 100vh;
+            padding: 24px;
+        }
 
-    <title>Did You Know?</title>
+        .app {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            gap: 20px;
+        }
 
+        .panel {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 24px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(16px);
+        }
+
+        .hero {
+            display: grid;
+            gap: 18px;
+        }
+
+        .eyebrow {
+            text-transform: uppercase;
+            letter-spacing: 0.24em;
+            font-size: 0.78rem;
+            color: var(--accent-2);
+            margin: 0 0 8px;
+            font-weight: 700;
+        }
+
+        h1,
+        h2,
+        h3,
+        p {
+            margin: 0;
+        }
+
+        h1 {
+            font-size: clamp(1.9rem, 3vw, 2.8rem);
+            line-height: 1.15;
+        }
+
+        .hero p {
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        .stats {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 16px;
+        }
+
+        .stat {
+            flex: 1;
+            min-width: 140px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 12px 14px;
+        }
+
+        .stat strong {
+            display: block;
+            font-size: 1.2rem;
+            color: var(--accent);
+        }
+
+        .progress-track {
+            margin-top: 14px;
+            height: 10px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--accent-2), var(--good));
+            transition: width 0.3s ease;
+        }
+
+        .game-panel {
+            display: grid;
+            gap: 18px;
+        }
+
+        .quest-box {
+            padding: 18px;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+        }
+
+        .quest-box h2 {
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+
+        .choices {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        button {
+            border: 0;
+            border-radius: 16px;
+            padding: 14px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            color: var(--text);
+            background: linear-gradient(135deg, #22304f, #132337);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            transition: transform 0.15s ease, box-shadow 0.2s ease;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .actions button:nth-child(1) {
+            background: linear-gradient(135deg, #4b6cff, #1f8fff);
+        }
+
+        .actions button:nth-child(2) {
+            background: linear-gradient(135deg, #ff7b5c, #ffcd5d);
+        }
+
+        .actions button:nth-child(3) {
+            background: linear-gradient(135deg, #2d9d8f, #67f8bf);
+        }
+
+        .actions button:nth-child(4) {
+            background: linear-gradient(135deg, #7b50ff, #ff4ea3);
+        }
+
+        .message {
+            min-height: 56px;
+            padding: 14px 16px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--border);
+            color: var(--muted);
+        }
+
+        .restart {
+            width: fit-content;
+            background: linear-gradient(135deg, #ff4d7a, #ff8f5a);
+        }
+
+        @media (max-width: 700px) {
+            body {
+                padding: 14px;
+            }
+
+            .panel {
+                padding: 18px;
+            }
+
+            .choices {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
 
 <body>
-    <h1>Did You Know?</h1>
-<p>welcome to the most amazing facts page on the internet.get ready to have your mind blown!</p>
+    <main class="app">
+        <section class="panel hero">
+            <div>
+                <p class="eyebrow">Story adventure game</p>
+                <h1>The Dragon Warrior and the Four Constellations</h1>
+                <p>
+                    The moon has gone dark, and the Dragon Warrior must call on the four constellations to restore the
+                    sky.
+                    Each trial asks for the right star-born power. Choose wisely, or the shadow will grow stronger.
+                </p>
+            </div>
 
-<h2>fact 1:the amazing Octupus</h2>
-<p>Did you know that octopuses have three hearts? Two of them pump blood to the gills, while the third pumps it to the rest of the body. And when an octopus swims, the heart that delivers blood to the body actually stops beating!</p>
+            <div class="stats">
+                <div class="stat">
+                    <strong id="hpValue">100</strong>
+                    <span>Dragon Heart</span>
+                </div>
+                <div class="stat">
+                    <strong id="roundValue">1 / 4</strong>
+                    <span>Constellation Trial</span>
+                </div>
+                <div class="stat">
+                    <strong id="progressValue">0%</strong>
+                    <span>Sky Restored</span>
+                </div>
+            </div>
 
-<h3>how smart are octopuses?</h3>
-<p>Octopuses are incredibly intelligent creatures. They have been observed using tools, solving puzzles, and even escaping from enclosures. Some octopuses have been known to open jars to get to food inside!</p>
+            <div class="progress-track">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+        </section>
 
-<h2>fact 2:Lightning Strikes</h2>
-<p>Did you know that lightning strikes the Earth about 100 times every second? That's around 8 million lightning strikes per day!</p>
+        <section class="panel game-panel">
+            <div class="quest-box">
+                <h2 id="challengeTitle">The First Star Opens</h2>
+                <p id="challengeText">A silver gate rises above the clouds. Which constellation should answer its call?
+                </p>
+            </div>
 
-<h3>how hot is lightning?</h3>
-<p>Lightning can reach temperatures of up to 30,000 kelvins (53,540 degrees Fahrenheit), which is hotter than the surface
-of the sun!</p>
+            <div class="choices actions" id="choices"></div>
+            <div class="message" id="message">Choose the constellation that fits the clue.</div>
+            <button class="restart" id="restartBtn">Restart Quest</button>
+        </section>
+    </main>
 
-<h2>fact 3: the deep ocean</h2>
-<p>Did you know that more than 80% of the ocean is unexplored? The deep ocean is home to some of the most mysterious and fascinating creatures on Earth, many of which have never been seen by humans.</p>
+    <script>
+        const rounds = [
+            {
+                title: 'The First Star Opens',
+                text: 'A silver gate rises above the clouds. Which constellation should answer its call?',
+                correct: 'North Star',
+                options: ['North Star', 'Sun Eagle', 'Storm Serpent', 'Moon Wolf']
+            },
+            {
+                title: 'The Storm Bridge',
+                text: 'Thunder rolls over the canyon. The path can only be crossed by the one that rules the sky.',
+                correct: 'Storm Serpent',
+                options: ['Moon Wolf', 'Storm Serpent', 'Forest Turtle', 'North Star']
+            },
+            {
+                title: 'The Burning Forest',
+                text: 'Fire sweeps through the trees, and only one constellation can turn the blaze into a beacon.',
+                correct: 'Sun Eagle',
+                options: ['Sun Eagle', 'North Star', 'Moon Wolf', 'Forest Turtle']
+            },
+            {
+                title: 'The Moonlit Cave',
+                text: 'The final gate opens only when the warrior calls the guardian of the night.',
+                correct: 'Moon Wolf',
+                options: ['Storm Serpent', 'Forest Turtle', 'Moon Wolf', 'North Star']
+            }
+        ];
 
-<h3>what is the deepest part of the ocean?</h3>
-<p>The deepest part of the ocean is called the Mariana Trench, which reaches a depth of about 36,000 feet (10,973 meters).</p>
+        let currentRound = 0;
+        let hp = 100;
+        let completed = 0;
 
-<h5>fun comparison</h5>
-<p>It's so deep that if you were to drop Mount Everest into it, the peak would still be underwater!</p>
+        const challengeTitle = document.getElementById('challengeTitle');
+        const challengeText = document.getElementById('challengeText');
+        const choices = document.getElementById('choices');
+        const message = document.getElementById('message');
+        const hpValue = document.getElementById('hpValue');
+        const roundValue = document.getElementById('roundValue');
+        const progressValue = document.getElementById('progressValue');
+        const progressBar = document.getElementById('progressBar');
+        const restartBtn = document.getElementById('restartBtn');
 
-<h6><source></h6>
-<p>facts sourced from National Geographic and noaa ocean exploration.</p>
+        function updateHud() {
+            hpValue.textContent = hp;
+            roundValue.textContent = `${Math.min(currentRound + 1, rounds.length)} / ${rounds.length}`;
+            const percent = Math.round((completed / rounds.length) * 100);
+            progressValue.textContent = `${percent}%`;
+            progressBar.style.width = `${percent}%`;
+        }
+
+        function renderRound() {
+            const round = rounds[currentRound];
+            challengeTitle.textContent = round.title;
+            challengeText.textContent = round.text;
+            choices.innerHTML = '';
+
+            round.options.forEach((option) => {
+                const button = document.createElement('button');
+                button.textContent = option;
+                button.addEventListener('click', () => handleChoice(option));
+                choices.appendChild(button);
+            });
+
+            updateHud();
+        }
+
+        function handleChoice(choice) {
+            const round = rounds[currentRound];
+
+            if (choice === round.correct) {
+                completed += 1;
+                hp = Math.min(100, hp + 8);
+                message.textContent = `Correct! ${choice} strengthens the Dragon Warrior.`;
+            } else {
+                hp -= 18;
+                message.textContent = `The shadow grows stronger. ${round.correct} was the true guide.`;
+            }
+
+            if (hp <= 0) {
+                message.textContent = 'The dragon heart has faded. The sky remains dark. Restart and try again.';
+                choices.innerHTML = '';
+                updateHud();
+                return;
+            }
+
+            currentRound += 1;
+
+            if (currentRound >= rounds.length) {
+                message.textContent = 'The four constellations shine together. The Dragon Warrior restores the moon and wins the sky!';
+                choices.innerHTML = '';
+                updateHud();
+                return;
+            }
+
+            renderRound();
+        }
+
+        restartBtn.addEventListener('click', () => {
+            currentRound = 0;
+            hp = 100;
+            completed = 0;
+            message.textContent = 'Choose the constellation that fits the clue.';
+            renderRound();
+        });
+
+        renderRound();
+    </script>
 </body>
+
 </html>
+
+            

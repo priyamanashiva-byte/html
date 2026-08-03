@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demon Slayer Endless Story</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0e1117;
+      color: #f4f4f4;
+      overflow: hidden;
+    }
+    .screen {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .card {
+      width: min(760px, 90vw);
+      padding: 24px;
+      border-radius: 22px;
+      background: rgba(10, 12, 19, 0.96);
+      box-shadow: 0 0 60px rgba(0,0,0,0.45);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    h1, h2 {
+      margin: 0 0 16px;
+      text-align: center;
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .character {
+      padding: 18px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #151b29, #10141d);
+      border: 1px solid rgba(255,255,255,0.08);
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      text-align: center;
+    }
+    .character:hover, .character.selected {
+      transform: translateY(-4px);
+      box-shadow: 0 0 24px rgba(96, 160, 255, 0.28);
+    }
+    .character span {
+      display: block;
+      margin-top: 10px;
+      font-size: 0.95rem;
+      color: #b8c0ff;
+    }
+    button {
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 14px;
+      background: #4f70ff;
+      color: #fff;
+      font-size: 1rem;
+      cursor: pointer;
+      margin-top: 18px;
+    }
+    button:disabled {
+      background: #33417b;
+      cursor: not-allowed;
+    }
+    #game {
+      display: none;
+      position: relative;
+    }
+    .arena {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      background: radial-gradient(circle at 20% 20%, #2a3b5c, #09101f 50%);
+      overflow: hidden;
+    }
+    .blocky {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+      background-size: 40px 40px;
+      opacity: 0.35;
+    }
+    .stats {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px;
+      position: absolute;
+      width: calc(100% - 32px);
+      top: 0;
+      left: 0;
+      box-sizing: border-box;
+      z-index: 3;
+    }
+    .panel {
+      background: rgba(4, 8, 16, 0.8);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 14px;
+      width: 48%;
+    }
+    .panel p {
+      margin: 10px 0 0;
+      font-size: 0.9rem;
+      line-height: 1.4;
+    }
+    .arena-inner {
+      position: absolute;
+      inset: 68px 0 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 40px 40px;
+      box-sizing: border-box;
+    }
+    .fighter {
+      position: absolute;
+      width: 110px;
+      height: 170px;
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      padding-bottom: 14px;
+      color: #fff;
+      text-shadow: 0 0 8px rgba(0,0,0,0.7);
+      background: linear-gradient(180deg, rgba(0,0,0,0.1), rgba(0,0,0,0.6));
+      box-shadow: 0 0 18px rgba(0,0,0,0.5);
+    }
+    .villain { left: 18%; background: linear-gradient(180deg, #3b1b1b, #121212); }
+    .hero { right: 18%; background: linear-gradient(180deg, #1b2f3f, #10161a); }
+    .fighter span {
+      font-size: 0.85rem;
+      opacity: 0.9;
+    }
+    .shadow {
+      position: absolute;
+      bottom: -12px;
+      width: 80px;
+      height: 26px;
+      background: radial-gradient(ellipse, rgba(0,0,0,0.35), transparent 72%);
+      border-radius: 50%;
+      filter: blur(1px);
+    }
+    .story {
+      position: absolute;
+      bottom: 12px;
+      width: calc(100% - 40px);
+      margin: 0 20px;
+      padding: 14px;
+      background: rgba(1,4,10,0.75);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      z-index: 2;
+    }
+    .controls {
+      position: absolute;
+      left: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 3;
+    }
+    .control-key {
+      background: rgba(12,16,26,0.85);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      width: 180px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div id="menu" class="screen">
+    <div class="card">
+      <h1>Demon Slayer: Endless Shadow Battle</h1>
+      <p style="text-align:center; margin-bottom: 24px;">Choose the hero you will face in the next battle. Control the villain and survive endless levels of shadow combat.</p>
+      <div class="menu-grid">
+        <div class="character" data-name="Blade Guardian" data-power="8" data-speed="4">
+          <strong>Blade Guardian</strong>
+          <span>Steady strikes, armor break</span>
+        </div>
+        <div class="character" data-name="Shadow Shinobi" data-power="6" data-speed="7">
+          <strong>Shadow Shinobi</strong>
+          <span>Fast moves, sudden ambush</span>
+        </div>
+        <div class="character" data-name="Flame Hashira" data-power="9" data-speed="5">
+          <strong>Flame Hashira</strong>
+          <span>Fiery wave attacks</span>
+        </div>
+      </div>
+      <button id="startButton" disabled>Begin the Endless Story</button>
+    </div>
+  </div>
+
+  <div id="game" class="screen">
+    <div class="arena">
+      <div class="blocky"></div>
+      <div class="stats">
+        <div class="panel" id="villainPanel">
+          <h2>Villain</h2>
+          <p id="villainInfo">The dark warrior controls the battlefield.</p>
+          <p>Health: <span id="villainHealth">100</span></p>
+          <p>Stamina: <span id="villainStamina">100</span></p>
+        </div>
+        <div class="panel" id="heroPanel">
+          <h2 id="heroName">Hero</h2>
+          <p id="heroInfo">A powerful challenger appears.</p>
+          <p>Health: <span id="heroHealth">100</span></p>
+          <p>Level: <span id="levelCount">1</span></p>
+        </div>
+      </div>
+      <div class="arena-inner">
+        <div class="fighter villain" id="villainCharacter">
+          <strong>Demon Lord</strong>
+          <span>Use arrow keys + space</span>
+          <div class="shadow"></div>
+        </div>
+        <div class="fighter hero" id="heroCharacter">
+          <strong id="heroTitle">Blade Guardian</strong>
+          <span id="heroRole">Ready to fight</span>
+          <div class="shadow"></div>
+        </div>
+      </div>
+      <div class="story" id="storyText">An endless dark story begins as the villain stalks the first hero through a blocky battlefield.</div>
+      <div class="controls">
+        <div class="control-key">← / → : move</div>
+        <div class="control-key">Space : attack</div>
+        <div class="control-key">Down : block</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const characters = document.querySelectorAll('.character');
+    const startButton = document.getElementById('startButton');
+    const menu = document.getElementById('menu');
+    const game = document.getElementById('game');
+    const heroName = document.getElementById('heroName');
+    const heroInfo = document.getElementById('heroInfo');
+    const heroHealthLabel = document.getElementById('heroHealth');
+    const villainHealthLabel = document.getElementById('villainHealth');
+    const villainStaminaLabel = document.getElementById('villainStamina');
+    const heroTitle = document.getElementById('heroTitle');
+    const heroRole = document.getElementById('heroRole');
+    const storyText = document.getElementById('storyText');
+    const levelCount = document.getElementById('levelCount');
+    const villainCharacter = document.getElementById('villainCharacter');
+
+    let selectedHero;
+    let state = {
+      level: 1,
+      heroHealth: 100,
+      villainHealth: 120,
+      villainStamina: 100,
+      heroPower: 8,
+      heroSpeed: 5,
+      villainPosition: 18,
+      heroPosition: 70,
+      isBlocking: false,
+      lastAttackTime: 0,
+      heroAlive: true,
+      villainAlive: true
+    };
+
+    characters.forEach(character => {
+      character.addEventListener('click', () => {
+        characters.forEach(c => c.classList.remove('selected'));
+        character.classList.add('selected');
+        selectedHero = {
+          name: character.dataset.name,
+          power: Number(character.dataset.power),
+          speed: Number(character.dataset.speed),
+          role: character.querySelector('span').textContent
+        };
+        startButton.disabled = false;
+      });
+    });
+
+    startButton.addEventListener('click', () => {
+      if (!selectedHero) return;
+      menu.style.display = 'none';
+      game.style.display = 'flex';
+      resetLevel();
+      requestAnimationFrame(update);
+    });
+
+    function resetLevel() {
+      state.heroHealth = 100 + state.level * 10;
+      state.villainHealth = 120 + state.level * 8;
+      state.villainStamina = 100;
+      state.heroPower = selectedHero.power + state.level * 1.2;
+      state.heroSpeed = selectedHero.speed + state.level * 0.3;
+      state.isBlocking = false;
+      state.lastAttackTime = 0;
+      state.heroAlive = true;
+      state.villainAlive = true;
+      heroHealthLabel.textContent = state.heroHealth;
+      villainHealthLabel.textContent = state.villainHealth;
+      villainStaminaLabel.textContent = state.villainStamina;
+      heroName.textContent = selectedHero.name;
+      heroInfo.textContent = selectedHero.role;
+      heroTitle.textContent = selectedHero.name;
+      heroRole.textContent = selectedHero.role;
+      levelCount.textContent = state.level;
+      storyText.textContent = `Level ${state.level}: The villain enters a blocky battlefield from the shadows. ${selectedHero.name} appears and prepares to test your strength.`;
+      villainCharacter.style.left = '18%';
+      document.getElementById('heroCharacter').style.right = '18%';
+    }
+
+    let keys = {};
+    window.addEventListener('keydown', e => {
+      if (e.key === ' ') {
+        e.preventDefault();
+      }
+      keys[e.key] = true;
+    });
+    window.addEventListener('keyup', e => {
+      keys[e.key] = false;
+    });
+
+    function update(timestamp) {
+      if (!state.villainAlive || !state.heroAlive) return;
+      handleMovement();
+      handleAttack(timestamp);
+      handleHeroAI(timestamp);
+      updateStats();
+      requestAnimationFrame(update);
+    }
+
+    function handleMovement() {
+      const step = 0.4 + state.level * 0.03;
+      if (keys['ArrowLeft']) {
+        state.villainPosition = Math.max(0, state.villainPosition - step);
+      }
+      if (keys['ArrowRight']) {
+        state.villainPosition = Math.min(60, state.villainPosition + step);
+      }
+      if (keys['ArrowDown']) {
+        state.isBlocking = true;
+      } else {
+        state.isBlocking = false;
+      }
+      villainCharacter.style.left = state.villainPosition + '%';
+    }
+
+    function handleAttack(timestamp) {
+      if (keys[' '] && timestamp - state.lastAttackTime > 500) {
+        state.lastAttackTime = timestamp;
+        const damage = 10 + state.level * 2;
+        let final = damage;
+        if (state.isBlocking) {
+          final = Math.max(4, damage - 6);
+        }
+        state.heroHealth -= final;
+        storyText.textContent = `The villain strikes with shadow steel and deals ${final} damage to ${selectedHero.name}.`;
+        if (state.heroHealth <= 0) {
+          state.heroAlive = false;
+          finishBattle(true);
+        }
+      }
+    }
+
+    function handleHeroAI(timestamp) {
+      if (!state.heroAlive) return;
+      if (Math.random() < 0.01 + state.heroSpeed * 0.004) {
+        const attackDamage = Math.floor(state.heroPower * 3 + state.level * 1.5);
+        const hitBlocked = Math.random() < 0.25;
+        const actual = hitBlocked ? Math.max(2, attackDamage - 8) : attackDamage;
+        state.villainHealth -= actual;
+        storyText.textContent = hitBlocked
+          ? `${selectedHero.name} launches a quick strike, but the villain partially blocks it.`
+          : `${selectedHero.name} attacks with fierce energy and hits the villain for ${actual} damage.`;
+        if (state.villainHealth <= 0) {
+          state.villainAlive = false;
+          finishBattle(false);
+        }
+      }
+      if (state.villainStamina < 100) {
+        state.villainStamina = Math.min(100, state.villainStamina + 0.25);
+      }
+    }
+
+    function updateStats() {
+      heroHealthLabel.textContent = Math.max(0, Math.floor(state.heroHealth));
+      villainHealthLabel.textContent = Math.max(0, Math.floor(state.villainHealth));
+      villainStaminaLabel.textContent = Math.floor(state.villainStamina);
+      if (state.villainHealth < 30) {
+        villainCharacter.style.boxShadow = '0 0 24px rgba(255, 42, 42, 0.6)';
+      }
+    }
+
+    function finishBattle(villainWon) {
+      if (villainWon) {
+        state.level += 1;
+        storyText.textContent = `The villain has defeated ${selectedHero.name}. A new challenger appears in the endless story.`;
+        setTimeout(() => {
+          resetLevel();
+          requestAnimationFrame(update);
+        }, 1400);
+      } else {
+        storyText.textContent = `The villain falls to ${selectedHero.name}. The endless shadow story pauses here.`;
+      }
+    }
+  </script>
+</body>
+</html>
